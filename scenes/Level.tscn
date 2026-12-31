@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://c1w2n6t7q8v0h"]
+
+[ext_resource type="Script" path="res://scripts/Car.gd" id="1_5y8l8"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8w2lq"]
+resource_local_to_scene = true
+blend_mode = 1
+
+[node name="Level" type="Node2D"]
+
+[node name="Table" type="StaticBody2D" parent="."]
+position = Vector2(640, 384)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Table"]
+polygon = PackedVector2Array(0, 0, 1024, 0, 1024, 512, 0, 512)
+
+[node name="Sprite2D" type="Polygon2D" parent="Table"]
+material = SubResource("CanvasItemMaterial_8w2lq")
+polygon = PackedVector2Array(0, 0, 1024, 0, 1024, 512, 0, 512)
+color = Color(0.4, 0.2, 0.1, 1)
+
+[node name="Car" type="RigidBody2D" parent="."]
+position = Vector2(640, 384)
+script = ExtResource("1_5y8l8")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Car"]
+polygon = PackedVector2Array(-20, -10, 20, -10, 20, 10, -20, 10)
+
+[node name="Pivot" type="Node2D" parent="Car"]
+
+[node name="Sprite2D" type="Polygon2D" parent="Car"]
+material = SubResource("CanvasItemMaterial_8w2lq")
+polygon = PackedVector2Array(-20, -10, 20, -10, 20, 10, -20, 10)
+color = Color(0.8, 0.1, 0.1, 1)
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Walls"]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)

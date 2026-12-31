@@ -16,6 +16,6 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Run Godot Headless
+    - name: Run Godot Headless (Syntax Check)
       run: |
-        godot -v -q --headless --no-window -e -s "res://scripts/Car.gd" || exit 1
+        godot -q --headless --no-window -s "res://scripts/Car.gd" || exit 1

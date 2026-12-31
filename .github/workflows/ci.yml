@@ -11,15 +11,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Set up Godot
-      uses: firebelley/godot-setup@v1.0.0
-      with:
-        godot-version: '4.3-stable'
-        godot-export-templates-version: '4.3-stable'
+      - name: Download and extract Godot
+        run: |
+          GODOT_VERSION="4.3-stable"
+          wget https://downloads.tuxfamily.org/godotengine/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux_headless.64.zip
+          wget https://downloads.tuxfamily.org/godotengine/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz
+          unzip "Godot_v${GODOT_VERSION}_linux_headless.64.zip" -d godot
+          unzip Godot_v${GODOT_VERSION}_export_templates.tpz
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}/
+          mv templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}/
+          chmod +x godot/Godot_v${GODOT_VERSION}_linux_headless.64
 
-    - name: Run Godot Headless
-      run: |
-        godot -s "res://scripts/Car.gd" || exit 1
+      - name: Run Syntax Check
+        run: |
+          ./godot/Godot_v${GODOT_VERSION}_linux_headless.64 --headless --quiet -s "res://scripts/Car.gd" || exit 1

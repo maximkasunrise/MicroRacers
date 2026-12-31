@@ -9,13 +9,17 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-    container:
-      image: barichello/godot-ci:4.3-export-templates
 
     steps:
     - name: Checkout
       uses: actions/checkout@v4
 
-    - name: Run Godot Headless (Syntax Check)
+    - name: Set up Godot
+      uses: firebelley/godot-setup@v1.0.0
+      with:
+        godot-version: '4.3-stable'
+        godot-export-templates-version: '4.3-stable'
+
+    - name: Run Godot Headless
       run: |
-        godot -q --headless --no-window -s "res://scripts/Car.gd" || exit 1
+        godot -s "res://scripts/Car.gd" || exit 1

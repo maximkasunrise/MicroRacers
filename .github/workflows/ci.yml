@@ -1,0 +1,21 @@
+name: Godot CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3-export-templates
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Run Godot Headless
+      run: |
+        godot -v -q --headless --no-window -e -s "res://scripts/Car.gd" || exit 1
